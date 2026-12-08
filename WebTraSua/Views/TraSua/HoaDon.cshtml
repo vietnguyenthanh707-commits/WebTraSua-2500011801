@@ -1,0 +1,36 @@
+﻿@model List<WebTraSua.Models.CartItem>
+@{
+    ViewBag.Title = "Hóa đơn thanh toán";
+}
+
+<div class="alert alert-success">
+    <strong>Thanh toán thành công!</strong> Dưới đây là hóa đơn đơn hàng của bạn.
+</div>
+
+<h2>HÓA ĐƠN THANH TOÁN</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr class="success">
+            <th>Tên sản phẩm đã thanh toán</th>
+            <th>Giá tiền</th>
+            <th>Số lượng</th>
+            <th>Thành tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TenSanPham</td>
+                <td>@String.Format("{0:N0} VNĐ", item.DonGia)</td>
+                <td>@item.SoLuong</td>
+                <td>@String.Format("{0:N0} VNĐ", item.ThanhTien)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="text-right">
+    <h4><strong>Tổng tiền thanh toán: <span class="text-danger">@String.Format("{0:N0} VNĐ", ViewBag.TongTien)</span></strong></h4>
+    <a href="@Url.Action("Index", "TraSua")" class="btn btn-primary">Về trang chủ</a>
+</div>

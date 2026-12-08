@@ -1,0 +1,26 @@
+﻿@model WebTraSua.Models.SanPham
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+}
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h2>CHI TIẾT SẢN PHẨM</h2>
+    <a href="@Url.Action("GioHang", "TraSua")" class="btn btn-warning">
+        Xem giỏ hàng (@ViewBag.TongSoLuong)
+    </a>
+</div>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">@Model.TenSanPham</h3>
+    </div>
+    <div class="panel-body">
+        <p><strong>Tên sản phẩm:</strong> @Model.TenSanPham</p>
+        <p><strong>Giá tiền:</strong> <span class="text-danger" style="font-size:18px; font-weight:bold;">@String.Format("{0:N0} VNĐ", Model.DonGia)</span></p>
+        <p><strong>Mô tả chi tiết:</strong> @Model.MoTa</p>
+        <hr />
+        <a href="@Url.Action("ThemVaoGio", "TraSua", new { id = Model.MaSP })" class="btn btn-success">Cho vào giỏ hàng</a>
+        <a href="@Url.Action("GioHang", "TraSua")" class="btn btn-warning">Xem giỏ hàng</a>
+        <a href="@Url.Action("Index", "TraSua")" class="btn btn-default">Quay lại danh sách</a>
+    </div>
+</div>

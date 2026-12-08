@@ -1,0 +1,36 @@
+﻿@model IEnumerable<WebTraSua.Models.SanPham>
+@{
+    ViewBag.Title = "Danh sách Trà Sữa";
+}
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h2>DANH SÁCH SẢN PHẨM TRÀ SỮA</h2>
+    <a href="@Url.Action("GioHang", "TraSua")" class="btn btn-warning">
+        Xem giỏ hàng (@ViewBag.TongSoLuong)
+    </a>
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr class="info">
+            <th>Tên sản phẩm</th>
+            <th>Loại</th>
+            <th>Giá tiền</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><strong>@item.TenSanPham</strong></td>
+                <td>@item.LoaiSanPham</td>
+                <td>@String.Format("{0:N0} VNĐ", item.DonGia)</td>
+                <td>
+                    <a href="@Url.Action("ChiTiet", "TraSua", new { id = item.MaSP })" class="btn btn-info btn-sm">Chi tiết</a>
+                    <a href="@Url.Action("ThemVaoGio", "TraSua", new { id = item.MaSP })" class="btn btn-success btn-sm">Cho vào giỏ</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
